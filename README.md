@@ -27,10 +27,16 @@ The **2FA** Plugin for *Sylius* allows admin users and shop users to enable two-
 
 1. Install the plugin via Composer
 ```bash
+composer config extra.symfony.allow-contrib true
 composer require bitexpert/sylius-2fa-plugin
 ```
 
-2. Enable the plugin
+Symfony Flex then enables the plugin and creates its config and routing files.
+
+<details>
+<summary>Not using Symfony Flex or contrib recipes? Do this manually</summary>
+
+1. Enable the plugin
 ```php
 <?php
 # config/bundles.php
@@ -43,7 +49,7 @@ return [
 ];
 ```
 
-3. Import config
+2. Import config
 ```yaml
 # config/packages/_sylius.yaml
 imports:
@@ -54,7 +60,7 @@ imports:
     # ...
 ```
 
-4. Import routing
+3. Import routing
 ```yaml
 # config/routes/bitexpert_sylius_2fa.yaml
 bitexpert_sylius_2fa_admin:
@@ -66,7 +72,11 @@ bitexpert_sylius_2fa_shop:
   prefix: /{_locale}
 ```
 
-5. Update firewall configuration
+</details>
+
+The following steps are always required, with or without Symfony Flex.
+
+2. Update firewall configuration
 
 Add the `two_factor` configuration to your `admin` firewall configuration.
 ```yaml
@@ -92,7 +102,7 @@ security:
         multi_factor: false
 ```
 
-6. Configure `AdminUser` entity in file `src/Entity/User/AdminUser.php`
+3. Configure `AdminUser` entity in file `src/Entity/User/AdminUser.php`
 
 Add the `BitExpert\SyliusTwoFactorAuthPlugin\Entity\TwoFactorAuthInterface` interface and the `BitExpert\SyliusTwoFactorAuthPlugin\Entity\TwoFactorAuthTrait` trait to the entity.
 
@@ -116,7 +126,7 @@ class AdminUser extends BaseAdminUser implements TwoFactorAuthInterface
 }
 ```
 
-7. Configure `ShopUser` entity in file `src/Entity/User/ShopUser.php`
+4. Configure `ShopUser` entity in file `src/Entity/User/ShopUser.php`
 
 Add the `BitExpert\SyliusTwoFactorAuthPlugin\Entity\TwoFactorAuthInterface` interface and the `BitExpert\SyliusTwoFactorAuthPlugin\Entity\TwoFactorAuthTrait` trait to the entity.
 ```php
@@ -139,7 +149,7 @@ class ShopUser extends BaseShopUser implements TwoFactorAuthInterface
 }
 ```
 
-8. Update your database schema
+5. Update your database schema
 ```bash
 php bin/console doctrine:migrations:diff
 php bin/console doctrine:migrations:migrate
